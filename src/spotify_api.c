@@ -223,7 +223,7 @@ int spotify_api_load_playlists(AppState *app) {
     offset = 0;
     while (app->library_count < MAX_LIST_ITEMS) {
         char url[160];
-        snprintf(url, sizeof(url), "https://api.spotify.com/v1/me/albums?limit=50&offset=%d", offset);
+        snprintf(url, sizeof(url), "https://api.spotify.com/v1/me/albums?limit=20&offset=%d", offset);
         char *raw = api_get_json(&app->auth, url, &code);
         if (!raw) {
             break;

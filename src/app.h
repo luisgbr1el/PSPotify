@@ -6,7 +6,7 @@
 #include "image.h"
 #include "spotify_auth.h"
 
-#define MAX_LIST_ITEMS 200
+#define MAX_LIST_ITEMS 120
 
 typedef enum {
     SCREEN_HOME = 0,

@@ -1,11 +1,3 @@
-#!/usr/bin/env python3
-"""
-Helper de login OAuth2 PKCE para o PSPotify.
-Roda localmente em 127.0.0.1:8888 no PC, captura o callback do Spotify
-automaticamente e gera config.json + auth.json para copiar para:
-  ms0:/PSP/GAME/PSPotify/
-"""
-
 import base64
 import hashlib
 import http.server
@@ -26,9 +18,9 @@ def b64url(data: bytes) -> str:
 
 
 def main():
-    client_id = input("Cole o Client ID do seu app no Spotify Dashboard: ").strip()
+    client_id = input("Paste your Spotify app Client ID: ").strip()
     if not client_id:
-        print("Client ID vazio.")
+        print("Client ID cannot be empty.")
         sys.exit(1)
 
     verifier = b64url(secrets.token_bytes(48))
@@ -60,11 +52,11 @@ def main():
             qs = urllib.parse.parse_qs(parsed.query)
             if "code" in qs:
                 captured["code"] = qs["code"][0]
-                body = b"<h2>PSPotify autorizado! Pode fechar esta aba e voltar ao terminal.</h2>"
+                body = b"<h2>PSPotify authorized! You can close this tab and return to the terminal.</h2>"
                 self.send_response(200)
             else:
                 captured["error"] = qs.get("error", ["unknown"])[0]
-                body = b"<h2>Erro na autorizacao. Verifique o terminal.</h2>"
+                body = b"<h2>Authorization failed. Check the terminal.</h2>"
                 self.send_response(400)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
@@ -74,8 +66,8 @@ def main():
             pass
 
     server = http.server.HTTPServer(("127.0.0.1", 8888), Handler)
-    print("\nAbrindo navegador para autorizar no Spotify...")
-    print("Se nao abrir automaticamente, acesse:\n", auth_url)
+    print("\nOpening browser to authorize with Spotify...")
+    print("If it does not open automatically, visit:\n", auth_url)
     webbrowser.open(auth_url)
 
     while captured["code"] is None and captured["error"] is None:
@@ -83,7 +75,7 @@ def main():
     server.server_close()
 
     if captured["error"]:
-        print("Erro:", captured["error"])
+        print("Error:", captured["error"])
         sys.exit(1)
 
     payload = urllib.parse.urlencode(
@@ -124,10 +116,10 @@ def main():
             indent=2,
         )
 
-    print("\nPronto! Arquivos gerados:")
+    print("\nDone! Generated files:")
     print(" -", config_path)
     print(" -", auth_path)
-    print("\nCopie ambos para: ms0:/PSP/GAME/PSPotify/ no seu Memory Stick.")
+    print("\nCopy both to: ms0:/PSP/GAME/PSPotify/ on your Memory Stick.")
 
 
 if __name__ == "__main__":

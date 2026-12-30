@@ -139,7 +139,7 @@ int net_init(NetState *state, NetProgressCb cb) {
 
     if (connected_slot == 0) {
         snprintf(state->status_msg, sizeof(state->status_msg),
-                 "Perfis 1-10 vazios (0x%08X). Abrindo dialog Wi-Fi...", last_err);
+                 "Profiles 1-10 empty (0x%08X). Opening Wi-Fi dialog...", last_err);
         notify(cb, state);
         ui_run_netconf_dialog();
 
@@ -150,13 +150,13 @@ int net_init(NetState *state, NetProgressCb cb) {
                 snprintf(state->ip_addr, sizeof(state->ip_addr), "%s", info.ip);
             }
             state->wifi_connected = true;
-            snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi conectado (%s)", state->ip_addr);
+            snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi connected (%s)", state->ip_addr);
             notify(cb, state);
             curl_global_init(CURL_GLOBAL_DEFAULT);
             return 0;
         }
 
-        snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi nao conectado (estado %d)", ap_state);
+        snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi not connected (state %d)", ap_state);
         notify(cb, state);
         return -1;
     }
@@ -173,7 +173,7 @@ int net_init(NetState *state, NetProgressCb cb) {
                 snprintf(state->ip_addr, sizeof(state->ip_addr), "%s", info.ip);
             }
             state->wifi_connected = true;
-            snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi conectado (%s)", state->ip_addr);
+            snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi connected (%s)", state->ip_addr);
             notify(cb, state);
             curl_global_init(CURL_GLOBAL_DEFAULT);
             return 0;
@@ -185,7 +185,7 @@ int net_init(NetState *state, NetProgressCb cb) {
         sceKernelDelayThread(100 * 1000);
     }
 
-    snprintf(state->status_msg, sizeof(state->status_msg), "Timeout no perfil %d (estado %d). Abrindo dialog...", connected_slot, ap_state);
+    snprintf(state->status_msg, sizeof(state->status_msg), "Timeout on profile %d (state %d). Opening dialog...", connected_slot, ap_state);
     notify(cb, state);
     sceNetApctlDisconnect();
     ui_run_netconf_dialog();
@@ -196,13 +196,13 @@ int net_init(NetState *state, NetProgressCb cb) {
             snprintf(state->ip_addr, sizeof(state->ip_addr), "%s", info.ip);
         }
         state->wifi_connected = true;
-        snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi conectado (%s)", state->ip_addr);
+        snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi connected (%s)", state->ip_addr);
         notify(cb, state);
         curl_global_init(CURL_GLOBAL_DEFAULT);
         return 0;
     }
 
-    snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi nao conectado (estado %d)", ap_state);
+    snprintf(state->status_msg, sizeof(state->status_msg), "Wi-Fi not connected (state %d)", ap_state);
     notify(cb, state);
     return -1;
 }

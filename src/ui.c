@@ -880,6 +880,7 @@ int ui_run_osk(const char *desc_ascii, char *out_utf8, size_t out_cap) {
 
         switch (sceUtilityOskGetStatus()) {
             case PSP_UTILITY_DIALOG_INIT:
+                sceKernelDelayThread(10 * 1000);
                 break;
             case PSP_UTILITY_DIALOG_VISIBLE:
                 sceUtilityOskUpdate(1);
