@@ -67,7 +67,7 @@ PSP_EBOOT_PIC0 = assets/PIC0.PNG
 PSP_EBOOT_PIC1 = assets/PIC1.PNG
 PSP_FW_VERSION = 660
 BUILD_PRX = 1
-SFOFLAGS += -s APP_VER=0.1.0
+SFOFLAGS += -s APP_VER=1.0.0
 
 PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak

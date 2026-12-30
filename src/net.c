@@ -300,7 +300,7 @@ int net_test_spotify_https(NetState *state) {
     state->response_preview[0] = '\0';
 
     curl_easy_setopt(curl, CURLOPT_URL, "https://api.spotify.com/v1/me");
-    curl_easy_setopt(curl, CURLOPT_USERAGENT, "PSPotify/0.1 (PSP)");
+    curl_easy_setopt(curl, CURLOPT_USERAGENT, "PSPotify/1.0 (PSP)");
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, 10L);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_cb);
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, &cb);
