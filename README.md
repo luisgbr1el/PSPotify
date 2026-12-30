@@ -2,6 +2,8 @@
 
 **PSPotify** is a native Spotify client for the PlayStation Portable. It runs directly on the console without a companion server, connecting over Wi-Fi to browse your library, search tracks, and play audio natively on the PSP hardware.
 
+[![Get it on PSPStore](https://pspstore.baboonlabs.io/badge.svg)](https://pspstore.baboonlabs.io/app/pspotify)
+
 ## Screenshots
 
 | Home | Search |
