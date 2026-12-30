@@ -1,6 +1,11 @@
 *.o
 *.elf
+*.prx
 *.SFO
 EBOOT.PBP
 PARAM.SFO
+config.json
+auth.json
+cspot_auth.json
+cspot.log
 .vscode/

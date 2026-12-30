@@ -64,6 +64,7 @@ EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = PSPotify
 PSP_FW_VERSION = 660
 BUILD_PRX = 1
+SFOFLAGS += -s APP_VER=0.1.0
 
 PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
