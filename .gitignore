@@ -1,0 +1,6 @@
+*.o
+*.elf
+*.SFO
+EBOOT.PBP
+PARAM.SFO
+.vscode/
