@@ -62,6 +62,9 @@ LIBS = -lstdc++ -lfmt -lvorbisfile -lvorbis -logg -lintrafont -lcurl -lmbedtls -
 
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = PSPotify
+PSP_EBOOT_ICON = assets/ICON0.PNG
+PSP_EBOOT_PIC0 = assets/PIC0.PNG
+PSP_EBOOT_PIC1 = assets/PIC1.PNG
 PSP_FW_VERSION = 660
 BUILD_PRX = 1
 SFOFLAGS += -s APP_VER=0.1.0
