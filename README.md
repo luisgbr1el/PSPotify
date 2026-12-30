@@ -2,6 +2,16 @@
 
 **PSPotify** is a native Spotify client for the PlayStation Portable. It runs directly on the console without a companion server, connecting over Wi-Fi to browse your library, search tracks, and play audio natively on the PSP hardware.
 
+## Screenshots
+
+| Home | Search |
+| --- | --- |
+| ![Home](screenshots/home.png) | ![Search](screenshots/search.png) |
+
+| Network | Settings |
+| --- | --- |
+| ![Network](screenshots/network.png) | ![Settings](screenshots/settings.png) |
+
 ## Requirements
 
 - A PSP (tested on PSP-3000) with custom firmware that supports WPA2 Wi-Fi, such as ARK-4/5.
